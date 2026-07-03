@@ -18,7 +18,8 @@ jobs:
     name: Distribution archives
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - &common_checkout
+        name: Checkout Source
         uses: actions/checkout@v7
 
       - name: Generate Archives
@@ -41,8 +42,7 @@ jobs:
           sudo apt-get update -yqq
           sudo apt-get install -yqq build-essential cmake ninja-build
 
-      - name: Checkout
-        uses: actions/checkout@v7
+      - *common_checkout
 
       - name: Build
         run: |
@@ -78,8 +78,7 @@ jobs:
           pacboy: |
             toolchain:p cmake:p ninja:p
 
-      - name: Checkout
-        uses: actions/checkout@v7
+      - *common_checkout
 
       - name: Build
         run: |

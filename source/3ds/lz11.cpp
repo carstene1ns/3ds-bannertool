@@ -112,8 +112,9 @@ DatVec lz11_compress(DatVec &input) {
 
 	if(compressedLength % 4 != 0) {
 		u32 padLength = 4 - (compressedLength % 4);
-		u8 pad[padLength] = {0};
-		ss.write((char*) pad, padLength);
+		DatVec pad(padLength);
+		for (u8 b : pad)
+			ss << b;
 		compressedLength += padLength;
 	}
 
